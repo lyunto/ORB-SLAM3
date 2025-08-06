@@ -1,0 +1,107 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# System config
+#--------------------------------------------------------------------------------------------
+
+# When the variables are commented, the system doesn't load a previous session or not store the current one
+
+# If the LoadFile doesn't exist, the system give a message and create a new Atlas from scratch
+#System.LoadAtlasFromFile: "Session_MH01_MH02_MH03_Stereo60_Pseudo"
+
+# The store file is created from the current session, if a file with the same name exists it is deleted
+#System.SaveAtlasToFile: "Session_MH01_MH02_MH03_Stereo60_Pseudo"
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters. Adjust them!
+#--------------------------------------------------------------------------------------------
+File.version: "1.0"
+
+Camera.type: "Rectified"
+
+# # 相机1内参
+# Camera1.fx: 955.8863922640061
+# Camera1.fy: 955.4834697437153
+# Camera1.cx: 960.5552089624901
+# Camera1.cy: 543.7681094726147
+
+# # 相机2内参
+# Camera2.fx: 957.8339701978736
+# Camera2.fy: 957.4652683224026
+# Camera2.cx: 958.2364981610541
+# Camera2.cy: 539.1582749313659
+
+# 相机1内参
+Camera1.fx: 1911.7727845280122
+Camera1.fy: 1910.9669394874306
+Camera1.cx: 960.0
+Camera1.cy: 366.5
+
+# # 相机2内参
+Camera2.fx: 1915.6679403957471
+Camera2.fy: 1914.9305366448052
+Camera2.cx: 960.0
+Camera2.cy: 368.5
+
+# 图像分辨率
+Camera.width: 1920
+Camera.height: 737
+
+
+# Camera frames per second 
+Camera.fps: 20
+
+# Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
+Camera.RGB: 1
+
+Stereo.ThDepth: 60.0
+Stereo.b: 0.11
+# Stereo.T_c1_c2: !!opencv-matrix
+#   rows: 4
+#   cols: 4
+#   dt: f
+#   data: [0.999997256477797,-0.002317135723275,-0.000343393120620,0.110074137800478,
+#          0.002312067192432,0.999898048507103,-0.014090668452683,-0.000156612054392,
+#          0.000376008102320,0.014089835846691,0.999900662638081,0.000889382785432,
+#          0,0,0,1.000000000000000]
+  # data: [ 9.99992644e-01 ,-3.82731582e-03 , 2.51362789e-04 ,-1.10049099e+02,
+  #           3.82812914e-03 , 9.99987165e-01 ,-3.31906089e-03 , 2.58492641e-01,
+  #           -2.38656468e-04 , 3.31999873e-03 , 9.99994460e-01 , 4.09469871e-01,
+  #             0.00000000e+00 , 0.00000000e+00 , 0.00000000e+00 , 1.00000000e+00]
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+# ORBextractor.nFeatures: 1200
+ORBextractor.nFeatures: 4000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid 	
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid	
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+# You can lower these values if your images have low contrast			
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0
+Viewer.imageViewScale: 1.0
+
